@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hərbi Platforma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <div class="military-bg">
+        <div class="grid-overlay"></div>
+        <div class="stars"></div>
+        
+       
+        <div class="military-left">
+            <div class="military-item tank">
+                <div class="tank-body">
+                    <div class="tank-turret"></div>
+                    <div class="tank-barrel"></div>
+                    <div class="tank-tracks"></div>
+                </div>
+            </div>
+            <div class="military-item helicopter">
+                <div class="military-body">
+                    <div class="heli-rotor"></div>
+                    <div class="heli-tail"></div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="military-right">
+            <div class="military-item jet">
+                <div class="jet-body">
+                    <div class="jet-wing"></div>
+                    <div class="jet-tail"></div>
+                    <div class="jet-engine"></div>
+                </div>
+            </div>
+            <div class="military-item missile">
+                <div class="missile-body">
+                    <div class="missile-tip"></div>
+                    <div class="missile-fin"></div>
+                    <div class="missile-trail"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="authPage" class="container">
+        <div class="auth-box">
+            <div class="logo">
+                <div class="badge-circle">
+                    <span class="badge-icon">★</span>
+                </div>
+                <h1>HƏRBİ PLATFORMA</h1>
+                <p class="subtitle">CLASSIFIED ACCESS SYSTEM</p>
+                <div class="security-line"></div>
+            </div>
+
+            <div id="successMessage" class="success-msg"></div>
+
+            <form id="loginForm">
+                <div class="form-header">
+                    <h3>🔒 TƏHLÜKƏSİZ GİRİŞ</h3>
+                </div>
+                <div class="form-group">
+                    <label for="loginUsername">
+                        <span class="label-icon">👤</span> İstifadəçi Kodu
+                    </label>
+                    <input type="text" id="loginUsername" placeholder="Kod daxil edin" required>
+                    <div class="error-msg" id="loginUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <span class="label-icon">🔑</span> Şifrə
+                    </label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    <div class="error-msg" id="loginPasswordError"></div>
+                </div>
+                <button type="submit" class="btn btn-login">
+                    <span>SİSTEMƏ DAXİL OL</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+                <div class="toggle-form">
+                    <span class="toggle-text">Yeni operator?</span>
+                    <a href="#" id="showRegister" class="toggle-link">QEYDİYYAT</a>
+                </div>
+            </form>
+
+            
+            <form id="registerForm" class="hidden">
+                <div class="form-header">
+                    <h3>📋 OPERATOR QEYDİYYATI</h3>
+                </div>
+                <div class="form-group">
+                    <label for="regFullname">
+                        <span class="label-icon">👨‍✈️</span> Ad və Soyad
+                    </label>
+                    <input type="text" id="regFullname" placeholder="Tam ad daxil edin" required>
+                </div>
+                <div class="form-group">
+                    <label for="regUsername">
+                        <span class="label-icon">🎖️</span> Operator Kodu
+                    </label>
+                    <input type="text" id="regUsername" placeholder="Unikal kod seçin" required>
+                    <div class="error-msg" id="regUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">
+                        <span class="label-icon">📧</span> Rabitə Email
+                    </label>
+                    <input type="email" id="regEmail" placeholder="email@herbi.mil" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">
+                        <span class="label-icon">🔐</span> Gizli Şifrə
+                    </label>
+                    <input type="password" id="regPassword" placeholder="Minimum 6 simvol" required>
+                    <div class="error-msg" id="regPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">
+                        <span class="label-icon">✓</span> Şifrə Təsdiqi
+                    </label>
+                    <input type="password" id="regConfirmPassword" placeholder="Şifrəni təkrar daxil edin" required>
+                    <div class="error-msg" id="regConfirmError"></div>
+                </div>
+                <button type="submit" class="btn btn-register">
+                    <span>OPERATOR KİMİ QEYDİYYAT</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+                <div class="toggle-form">
+                    <span class="toggle-text">Artıq qeydiyyatdan keçmisiniz?</span>
+                    <a href="#" id="showLogin" class="toggle-link">GİRİŞ</a>
+                </div>
+            </form>
+
+            <div class="security-footer">
+                <span class="security-badge">🛡️</span>
+                <span>256-BIT ŞİFRƏLƏMƏ</span>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="homePage" class="home-page hidden">
+      
+        <div class="header">
+            <div class="header-left">
+                <h1>🎖️ HƏRBİ PLATFORMA</h1>
+                <span class="header-subtitle">Global Military Database</span>
+            </div>
+            <div class="user-info">
+                <div class="user-badge">
+                    <span id="currentUser"></span>
+                    <span class="user-rank">OPERATOR</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <span>ÇIXIŞ</span>
+                    <span>🚪</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+           
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <h2>⚡ ƏMƏLIYYAT MƏRKƏZİ</h2>
+                    <p>Dünya ölkələrinin hərbi arsenalına tam giriş</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalCountries">195</span>
+                            <span class="stat-label">ÖLKƏ</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalWeapons">50K+</span>
+                            <span class="stat-label">SİLAH</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalVehicles">10K+</span>
+                            <span class="stat-label">TEXNİKA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="catalog-selector">
+                <h3 class="section-title">
+                    <span class="title-icon">📁</span>
+                    KATALOQ SEÇİMİ
+                </h3>
+                <div class="catalog-tabs">
+                    <button class="catalog-tab active" data-catalog="countries">
+                        <span class="tab-icon">🌍</span>
+                        <span>ÖLKƏLƏR</span>
+                    </button>
+                    <button class="catalog-tab" data-catalog="weapons">
+                        <span class="tab-icon">⚔️</span>
+                        <span>SİLAHLAR</span>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div id="countriesSection" class="content-section">
+                <div class="section-header">
+                    <h3>🌍 DÜNYA ÖLKƏLƏRİNİN HƏRBİ ARSENALI</h3>
+                    <div class="search-box">
+                        <input type="text" id="countrySearch" placeholder="🔍 Ölkə axtar...">
+                    </div>
+                </div>
+                <div id="countriesGrid" class="countries-grid">
+                    <div class="loader">⚙️ Məlumatlar yüklənir...</div>
+                </div>
+            </div>
+
+            
+            <div id="weaponsSection" class="content-section hidden">
+                <div class="section-header">
+                    <h3>⚔️ HƏRBİ SİLAH KATEQORİYALARI</h3>
+                </div>
+                <div class="weapon-categories">
+                    <div class="weapon-cat-card" data-category="tanks">
+                        <div class="cat-icon">🪖</div>
+                        <h4>TANKLAR</h4>
+                        <p>Zirehli Döyüş Maşınları</p>
+                    </div>
+                    <div class="weapon-cat-card" data-category="aircraft">
+                        <div class="cat-icon">✈️</div>
+                        <h4>TƏYYARƏLƏR</h4>
+                        <p>Döyüş Aviasiyası</p>
+                    </div>
+                    <div class="weapon-cat-card" data-category="missiles">
+                        <div class="cat-icon">🚀</div>
+                        <h4>RAKETLƏR</h4>
+                        <p>Zenit və Ballistik</p>
+                    </div>
+                    <div class="weapon-cat-card" data-category="navy">
+                        <div class="cat-icon">⚓</div>
+                        <h4>DONANMA</h4>
+                        <p>Hərbi Gəmilər</p>
+                    </div>
+                    <div class="weapon-cat-card" data-category="artillery">
+                        <div class="cat-icon">💥</div>
+                        <h4>ARTİLLERİYA</h4>
+                        <p>Ağır Silahlar</p>
+                    </div>
+                    <div class="weapon-cat-card" data-category="personnel">
+                        <div class="cat-icon">👨‍✈️</div>
+                        <h4>PERSONALLAR</h4>
+                        <p>Əsgəri Qüvvə</p>
+                    </div>
+                </div>
+
+             
+                <div id="categoryDetails" class="category-details hidden">
+                    <button class="back-btn" id="backToCategories">← Geri</button>
+                    <h3 id="categoryTitle"></h3>
+                    <div id="categoryGrid" class="items-grid">
+                        <div class="loader">⚙️ Məlumatlar yüklənir...</div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div id="countryModal" class="modal hidden">
+                <div class="modal-overlay" id="modalOverlay"></div>
+                <div class="modal-content">
+                    <button class="modal-close" id="closeModal">✕</button>
+                    <div id="modalBody"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
